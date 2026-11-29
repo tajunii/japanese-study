@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>쉐도잉 연습</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        /* ========================================================
+           TV 화면용 고대비/두꺼운 스크롤바 커스터마이징 
+           ======================================================== */
+        ::-webkit-scrollbar { width: 24px; height: 24px; }
+        ::-webkit-scrollbar-track { background-color: #0f172a; border-radius: 12px; }
+        ::-webkit-scrollbar-thumb { background-color: #ffb703; border-radius: 12px; border: 4px solid #0f172a; }
+        ::-webkit-scrollbar-thumb:hover { background-color: #ffeb3b; }
+        html { scrollbar-color: #ffb703 #0f172a; scrollbar-width: auto; }
+
+        body { background-color: #0f172a; color: #f8fafc; font-family: sans-serif; }
+        .card { padding: 2rem; border-radius: 0.75rem; background-color: #1e293b; }
+        
+        .sentence-container { margin-bottom: 1.5rem; } 
+        
+        /* 
+           [수정된 부분] 포커스 효과를 위해 테두리(border)와 전환(transition) 속성 추가 
+           기본 상태에서는 투명색 테두리를 주어 나중에 노란색이 생겨도 화면이 흔들리지 않음
+        */
+        .sentence-box { 
+            display: flex; align-items: center; gap: 20px; padding: 0.75rem 0.5rem; 
+            background-color: #334155; border-radius: 0.5rem; 
+            border: 3px solid transparent; 
+            transition: all 0.2s ease; 
+        }
+        
+        /* 
+           [추가된 부분] 리모컨으로 현재 선택(Focus)된 문장의 강조 스타일 
+        */
+        /* [초경량 최적화 버전] 그림자와 확대 효과를 제거하고 색상만 변경하여 TV 부하 제로화 */
+        .sentence-container.focused .sentence-box {
+            border-color: #ffb703; /* 노란색 테두리 */
+            background-color: #3f5068; /* 배경색을 밝게 변경하여 확실히 구분됨 */
+        }
+
+        .sentence-box p { font-size: 1.45rem; line-height: 1.8; transition: line-height 0.2s ease; }
+        .full-text p { line-height: 2.0; transition: line-height 0.2s ease; }
+        
+        .translation { display: none; margin-top: 0.75rem; padding: 0.5rem 1rem; color: #cbd5e1; font-size: 1.25rem; }
+        ruby rt { color: #ffb703; font-size: 0.9rem; font-weight: normal; }
+        audio { height: 36px; width: 240px; }
+
+        .hide-furigana rt { display: none; }
+        .hide-furigana .full-text p { line-height: 1.6 !important; }
+        .hide-furigana .sentence-box p { line-height: 1.5 !important; }
+    </style>
+</head>
+<body class="p-4 sm:p-6">
+<div class="max-w-[98%] mx-auto"> 
+
+    <div class="flex justify-between items-center mb-6">
+        <div></div>
+        <h1 class="text-4xl md:text-5xl font-bold">
+            쉐도잉 연습
+        </h1>
+        <button
+            id="homeBtn"
+            class="bg-slate-700 hover:bg-slate-600 w-14 h-14 rounded-full text-2xl transition-colors shadow-lg"
+            title="홈">
+            🏠
+        </button>
+    </div>
+        
+    <div class="card space-y-4 !px-2 md:!px-6">
+        <div class="flex flex-col md:flex-row justify-between items-start md:items-center mb-2 gap-4">
+            <h2 class="text-2xl font-semibold text-slate-300">전체 듣기</h2>
+            <div class="flex gap-2 flex-wrap">
+                <button id="toggleFurigana" class="bg-teal-600 hover:bg-teal-500 text-[1.1rem] px-4 py-2 rounded-lg transition-colors font-bold shadow-md">
+                    후리가나 숨기기
+                </button>
+                <button id="toggleAll" class="bg-blue-600 hover:bg-blue-500 text-[1.1rem] px-4 py-2 rounded-lg transition-colors font-bold shadow-md">
+                    해석 전체 보기
+                </button>
+            </div>
+        </div>
+
+        <div class="flex items-center gap-4 text-lg">
+            <div>
+                <label class="text-slate-400">재생 속도 조절: </label>
+                <select id="playbackRate" class="bg-slate-700 text-white px-2 py-1 rounded outline-none border border-slate-600">
+                    <option value="075">0.75x</option>
+                    <option value="1" selected>1.0x</option>
+                </select>
+            </div>
+        </div>
+        
+        <audio controls loop class="w-full md:w-1/3 mb-4 shadow-md rounded-full">
+            <source src="audio/full.mp3" type="audio/mpeg">
+        </audio>
+
+        <div class="full-text text-xl md:text-2xl text-white bg-slate-800 py-4 px-4 rounded-lg mb-4 shadow-inner">
+            <p class="tracking-tight">
+                <ruby>私<rt>わたし</rt></ruby>は<ruby>相変<rt>あいか</rt></ruby>わらず<ruby>新<rt>あたら</rt></ruby>しい<ruby>本<rt>ほん</rt></ruby>の<ruby>作業<rt>さぎょう</rt></ruby>をがんばっています。<br>
+                <ruby>最近<rt>さいきん</rt></ruby>ちょっと<ruby>小<rt>ちい</rt></ruby>さい<ruby>手術<rt>しゅじゅつ</rt></ruby>をしたんですね。<br>
+                <ruby>右手<rt>みぎて</rt></ruby>に<ruby>新<rt>あたら</rt></ruby>しいほくろができて、それがちょっとずつ<ruby>大<rt>おお</rt></ruby>きくなっていたので、そのほくろを<ruby>取<rt>と</rt></ruby>る<ruby>手術<rt>しゅじゅつ</rt></ruby>をしました。<br>
+                20<ruby>分<rt>ぷん</rt></ruby>ぐらいで<ruby>終<rt>お</rt></ruby>わる<ruby>小<rt>ちい</rt></ruby>さい<ruby>手術<rt>しゅじゅつ</rt></ruby>だったんですけど、<ruby>何針<rt>なんばり</rt></ruby>か<ruby>縫<rt>ぬ</rt></ruby>ったので、1<ruby>週間<rt>しゅうかん</rt></ruby>ぐらい<ruby>右手<rt>みぎて</rt></ruby>をあまり<ruby>動<rt>うご</rt></ruby>かせませんでした。<br>
+                その<ruby>間<rt>あいだ</rt></ruby>、<ruby>左手<rt>ひだりて</rt></ruby>を<ruby>使<rt>つか</rt></ruby>ってごはんを<ruby>食<rt>た</rt></ruby>べたり、<ruby>右手<rt>みぎて</rt></ruby>はあまり<ruby>使<rt>つか</rt></ruby>わないようにお<ruby>風呂<rt>ふろ</rt></ruby>に<ruby>入<rt>はい</rt></ruby>ったりして、<br>
+                いつもやっている<ruby>作業<rt>さぎょう</rt></ruby>に<ruby>普段<rt>ふだん</rt></ruby>の2<ruby>倍<rt>ばい</rt></ruby>ぐらい<ruby>時間<rt>じかん</rt></ruby>がかかったんですね。<br>
+                <ruby>不便<rt>ふべん</rt></ruby>だったんですけど、いつもそういう<ruby>作業<rt>さぎょう</rt></ruby>のひとつひとつをすごく<ruby>無意識<rt>むいしき</rt></ruby>に、<br>
+                <ruby>適当<rt>てきとう</rt></ruby>にこなしていたので、ゆっくり<ruby>作業<rt>さぎょう</rt></ruby>するっていうのが<ruby>自分<rt>じぶん</rt></ruby>にとっては<ruby>結構<rt>けっこう</rt></ruby><ruby>新鮮<rt>しんせん</rt></ruby>でした。
+            </p>
+        </div>
+
+        <hr class="border-slate-600 my-4">
+
+        <h2 class="text-2xl font-semibold text-slate-300 mb-4">문장별 연습</h2>
+        
+        <div class="sentence-container">
+            <div class="sentence-box">
+                <audio controls loop><source src="audio/01.mp3" type="audio/mpeg"></audio>
+                <p><ruby>私<rt>わたし</rt></ruby>は<ruby>相変<rt>あいか</rt></ruby>わらず<ruby>新<rt>あたら</rt></ruby>しい<ruby>本<rt>ほん</rt></ruby>の<ruby>作業<rt>さぎょう</rt></ruby>をがんばっています。</p>
+            </div>
+            <div class="translation">저는 변함없이 새 책 작업을 열심히 하고 있습니다.</div>
+        </div>
+
+        <div class="sentence-container">
+            <div class="sentence-box">
+                <audio controls loop><source src="audio/02.mp3" type="audio/mpeg"></audio>
+                <p><ruby>最近<rt>さいきん</rt></ruby>ちょっと<ruby>小<rt>ちい</rt></ruby>さい<ruby>手術<rt>しゅじゅつ</rt></ruby>をしたんですね。</p>
+            </div>
+            <div class="translation">최근에 좀 작은 수술을 했어요.</div>
+        </div>
+
+        <div class="sentence-container">
+            <div class="sentence-box">
+                <audio controls loop><source src="audio/03.mp3" type="audio/mpeg"></audio>
+                <p><ruby>右手<rt>みぎて</rt></ruby>に<ruby>新<rt>あたら</rt></ruby>しいほくろができて、それがちょっとずつ<ruby>大<rt>おお</rt></ruby>きくなっていたので、そのほくろを<ruby>取<rt>と</rt></ruby>る<ruby>手術<rt>しゅじゅつ</rt></ruby>をしました。</p>
+            </div>
+            <div class="translation">오른손에 새로운 점이 생겼는데, 그게 조금씩 커지고 있어서 그 점을 제거하는 수술을 했습니다.</div>
+        </div>
+
+        <div class="sentence-container">
+            <div class="sentence-box">
+                <audio controls loop><source src="audio/04.mp3" type="audio/mpeg"></audio>
+                <p>20<ruby>分<rt>ぷん</rt></ruby>ぐらいで<ruby>終<rt>お</rt></ruby>わる<ruby>小<rt>ちい</rt></ruby>さい<ruby>手術<rt>しゅじゅつ</rt></ruby>だったんですけど、<ruby>何針<rt>なんばり</rt></ruby>か<ruby>縫<rt>ぬ</rt></ruby>ったので、1<ruby>週間<rt>しゅうかん</rt></ruby>ぐらい<ruby>右手<rt>みぎて</rt></ruby>をあまり<ruby>動<rt>うご</rt></ruby>かせませんでした。</p>
+            </div>
+            <div class="translation">20분 정도면 끝나는 작은 수술이었는데, 몇 바늘 꿰매서 1주일 정도 오른손을 별로 움직일 수 없었습니다.</div>
+        </div>
+
+        <div class="sentence-container">
+            <div class="sentence-box">
+                <audio controls loop><source src="audio/05.mp3" type="audio/mpeg"></audio>
+                <p>その<ruby>間<rt>あいだ</rt></ruby>、<ruby>左手<rt>ひだりて</rt></ruby>を<ruby>使<rt>つか</rt></ruby>ってごはんを<ruby>食<rt>た</rt></ruby>べたり、<ruby>右手<rt>みぎて</rt></ruby>はあまり<ruby>使<rt>つか</rt></ruby>わないようにお<ruby>風呂<rt>ふろ</rt></ruby>に<ruby>入<rt>はい</rt></ruby>ったりして、</p>
+            </div>
+            <div class="translation">그동안 왼손을 사용해서 밥을 먹거나, 오른손은 가급적 쓰지 않도록 목욕을 하거나 해서,</div>
+        </div>
+
+        <div class="sentence-container">
+            <div class="sentence-box">
+                <audio controls loop><source src="audio/06.mp3" type="audio/mpeg"></audio>
+                <p>いつもやっている<ruby>作業<rt>さぎょう</rt></ruby>に<ruby>普段<rt>ふだん</rt></ruby>の2<ruby>倍<rt>ばい</rt></ruby>ぐらい<ruby>時間<rt>じかん</rt></ruby>がかかったんですね。</p>
+            </div>
+            <div class="translation">평소 하던 일에 평소보다 2배 정도 시간이 걸렸거든요.</div>
+        </div>
+
+        <div class="sentence-container">
+            <div class="sentence-box">
+                <audio controls loop><source src="audio/07.mp3" type="audio/mpeg"></audio>
+                <p><ruby>不便<rt>ふべん</rt></ruby>だったんですけど、いつもそういう<ruby>作業<rt>さぎょう</rt></ruby>のひとつひとつをすごく<ruby>無意識<rt>むいしき</rt></ruby>に、</p>
+            </div>
+            <div class="translation">불편하기는 했지만, 평소 그런 일 하나하나를 굉장히 무의식적으로,</div>
+        </div>
+
+        <div class="sentence-container">
+            <div class="sentence-box">
+                <audio controls loop><source src="audio/08.mp3" type="audio/mpeg"></audio>
+                <p><ruby>適当<rt>てきとう</rt></ruby>にこなしていたので、ゆっくり<ruby>作業<rt>さぎょう</rt></ruby>するっていうのが<ruby>自分<rt>じぶん</rt></ruby>にとっては<ruby>結構<rt>けっこう</rt></ruby><ruby>新鮮<rt>しんせん</rt></ruby>でした。</p>
+            </div>
+            <div class="translation">대충 해치우고 있었기 때문에, 천천히 작업한다는 것이 저에게는 꽤 신선했습니다.</div>
+        </div>
+
+    </div>
+</div>
+
+<script>
+    // 기존 기능들 (해석 토글, 후리가나 토글, 재생 속도, 홈 버튼)
+    const toggleBtn = document.getElementById('toggleAll');
+    const translations = document.querySelectorAll('.translation');
+    let isVisible = false;
+
+    toggleBtn.addEventListener('click', () => {
+        isVisible = !isVisible;
+        translations.forEach(t => { t.style.display = isVisible ? 'block' : 'none'; });
+        toggleBtn.innerText = isVisible ? '해석 전체 숨기기' : '해석 전체 보기';
+        if(isVisible) {
+            toggleBtn.classList.replace('bg-blue-600', 'bg-slate-600');
+            toggleBtn.classList.replace('hover:bg-blue-500', 'hover:bg-slate-500');
+        } else {
+            toggleBtn.classList.replace('bg-slate-600', 'bg-blue-600');
+            toggleBtn.classList.replace('hover:bg-slate-500', 'hover:bg-blue-500');
+        }
+    });
+
+    const toggleFuriganaBtn = document.getElementById('toggleFurigana');
+    let isFuriganaVisible = true;
+
+    toggleFuriganaBtn.addEventListener('click', () => {
+        isFuriganaVisible = !isFuriganaVisible
