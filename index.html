@@ -88,7 +88,6 @@
             <div>
                 <label class="text-slate-400">재생 속도 조절: </label>
                 <select id="playbackRate" onchange="handlePlaybackRateChange()" class="bg-slate-700 text-white px-2 py-1 rounded outline-none border border-slate-600">
-                    <option value="075">0.75x</option>
                     <option value="1" selected>1.0x</option>
                 </select>
             </div>
@@ -100,12 +99,13 @@
 
         <div class="full-text text-xl md:text-2xl text-white bg-slate-800 py-4 px-4 rounded-lg mb-4 shadow-inner">
             <p class="tracking-tight">
-                <ruby>前<rt>まえ</rt></ruby>のたなかラジオでも<ruby>話<rt>はな</rt></ruby>したことがあったかもしれませんが、<ruby>私<rt>わたし</rt></ruby>はバレーボールを<ruby>観<rt>み</rt></ruby>るのが<ruby>大好<rt>だいす</rt></ruby>きなんですね。<br>
-                <ruby>男子<rt>だんし</rt></ruby>バレーの<ruby>日本代表<rt>にほんだいひょう</rt></ruby>の<ruby>西田有志<rt>にしだゆうじ</rt></ruby><ruby>選手<rt>せんしゅ</rt></ruby>という<ruby>選手<rt>せんしゅ</rt></ruby>がいらっしゃるんですが、<br>
-                バレーを<ruby>観<rt>み</rt></ruby>る<ruby>方<rt>かた</rt></ruby>は<ruby>全員<rt>ぜんいん</rt></ruby><ruby>知<rt>し</rt></ruby>っているような<ruby>本当<rt>ほんとう</rt></ruby>に<ruby>有名<rt>ゆうめい</rt></ruby>な<ruby>選手<rt>せんしゅ</rt></ruby>で、<br>
-                17<ruby>歳<rt>さい</rt></ruby>か18<ruby>歳<rt>さい</rt></ruby>ぐらいで<ruby>代表<rt>だいひょう</rt></ruby>に<ruby>入<rt>はい</rt></ruby>って、そこから<ruby>何年<rt>なんねん</rt></ruby>も<ruby>日本代表<rt>にほんだいひょう</rt></ruby>のレギュラーとして<ruby>活躍<rt>かつやく</rt></ruby>してきた<ruby>選手<rt>せんしゅ</rt></ruby>なんですが、<br>
-                2024<ruby>年<rt>ねん</rt></ruby>のパリオリンピックが<ruby>終<rt>お</rt></ruby>わった<ruby>後<rt>あと</rt></ruby>に、1<ruby>年間<rt>ねんかん</rt></ruby><ruby>日本代表<rt>にほんだいひょう</rt></ruby>の<ruby>活動<rt>かつどう</rt></ruby>を<ruby>休<rt>やす</rt></ruby>んで、<br>
-                <ruby>自分<rt>じぶん</rt></ruby>の<ruby>体<rt>からだ</rt></ruby>づくりとか<ruby>技術<rt>ぎじゅつ</rt></ruby>を<ruby>徹底的<rt>てっていてき</rt></ruby>に<ruby>見直<rt>みなお</rt></ruby>すことに<ruby>時間<rt>じかん</rt></ruby>を<ruby>使<rt>つか</rt></ruby>われたんですね。
+                <ruby>1年<rt>いちねん</rt></ruby><ruby>代表<rt>だいひょう</rt></ruby>を<ruby>休<rt>やす</rt></ruby>んだら、<ruby>代表<rt>だいひょう</rt></ruby>でのポジションを<ruby>失<rt>うしな</rt></ruby>うかもしれないっていう<ruby>不安<rt>ふあん</rt></ruby>もある<ruby>中<rt>なか</rt></ruby>で、<br>
+                <ruby>目<rt>め</rt></ruby>の<ruby>前<rt>まえ</rt></ruby>のチャンスを<ruby>一回<rt>いっかい</rt></ruby><ruby>手放<rt>てばな</rt></ruby>してでも、<ruby>長<rt>なが</rt></ruby>い<ruby>目<rt>め</rt></ruby>で<ruby>見<rt>み</rt></ruby>たときに<ruby>自分<rt>じぶん</rt></ruby>にとって<ruby>必要<rt>ひつよう</rt></ruby>な<ruby>時間<rt>じかん</rt></ruby>を<ruby>選<rt>えら</rt></ruby>んだっていうのは、<br>
+                <ruby>本当<rt>ほんとう</rt></ruby>に<ruby>勇気<rt>ゆうき</rt></ruby>のある<ruby>決断<rt>けつだん</rt></ruby>だなと<ruby>思<rt>おも</rt></ruby>いました。<br>
+                <ruby>実際<rt>じっさい</rt></ruby><ruby>今年<rt>ことし</rt></ruby><ruby>日本代表<rt>にほんだいひょう</rt></ruby>に<ruby>戻<rt>もど</rt></ruby>ってきて、<ruby>西田選手<rt>にしだせんしゅ</rt></ruby>はあらゆる<ruby>試合<rt>しあい</rt></ruby>で<ruby>大活躍<rt>だいかつやく</rt></ruby>をして、<br>
+                <ruby>日本代表<rt>にほんだいひょう</rt></ruby>はロスオリンピックの<ruby>出場<rt>しゅつじょう</rt></ruby>を<ruby>決<rt>き</rt></ruby>めることができました。<br>
+                1<ruby>回<rt>かい</rt></ruby><ruby>立<rt>た</rt></ruby>ち<ruby>止<rt>ど</rt></ruby>まることは、むしろ<ruby>前<rt>まえ</rt></ruby>に<ruby>進<rt>すす</rt></ruby>むために<ruby>必要<rt>ひつよう</rt></ruby>な<ruby>時間<rt>じかん</rt></ruby>なんだなということを<br>
+                <ruby>西田選手<rt>にしだせんしゅ</rt></ruby>が<ruby>証明<rt>しょうめい</rt></ruby>してくれて、<ruby>私<rt>わたし</rt></ruby>もすごく<ruby>励<rt>はげ</rt></ruby>まされました。<br>
             </p>
         </div>
 
@@ -116,51 +116,58 @@
         <div class="sentence-container">
             <div class="sentence-box">
                 <audio controls loop><source src="audio/01.mp3" type="audio/mpeg"></audio>
-                <p><ruby>前<rt>まえ</rt></ruby>のたなかラジオでも<ruby>話<rt>はな</rt></ruby>したことがあったかもしれませんが、<ruby>私<rt>わたし</rt></ruby>はバレーボールを<ruby>観<rt>み</rt></ruby>るのが<ruby>大好<rt>だいす</rt></ruby>きなんですね。</p>
+                <p><ruby>1年<rt>いちねん</rt></ruby><ruby>代表<rt>だいひょう</rt></ruby>を<ruby>休<rt>やす</rt></ruby>んだら、<ruby>代表<rt>だいひょう</rt></ruby>でのポジションを<ruby>失<rt>うしな</rt></ruby>うかもしれないっていう<ruby>不安<rt>ふあん</rt></ruby>もある<ruby>中<rt>なか</rt></ruby>で、</p>
             </div>
-            <div class="translation">이전 타나카 라디오에서도 이야기한 적이 있었을지도 모르겠지만, 저는 배구 보는 것을 정말 좋아하거든요.</div>
+            <div class="translation">1년 동안 대표팀을 쉬면 대표 자리(포지션)를 잃을지도 모른다는 불안도 있는 가운데,</div>
         </div>
 
         <div class="sentence-container">
             <div class="sentence-box">
                 <audio controls loop><source src="audio/02.mp3" type="audio/mpeg"></audio>
-                <p><ruby>男子<rt>だんし</rt></ruby>バレーの<ruby>日本代表<rt>にほんだいひょう</rt></ruby>の<ruby>西田有志<rt>にしだゆうじ</rt></ruby><ruby>選手<rt>せんしゅ</rt></ruby>という<ruby>選手<rt>せんしゅ</rt></ruby>がいらっしゃるんですが、</p>
+                <p><ruby>目<rt>め</rt></ruby>の<ruby>前<rt>まえ</rt></ruby>のチャンスを<ruby>一回<rt>いっかい</rt></ruby><ruby>手放<rt>てばな</rt></ruby>してでも、<ruby>長<rt>なが</rt></ruby>い<ruby>目<rt>め</rt></ruby>で<ruby>見<rt>み</rt></ruby>たときに<ruby>自分<rt>じぶん</rt></ruby>にとって<ruby>必要<rt>ひつよう</rt></ruby>な<ruby>時間<rt>じかん</rt></ruby>を<ruby>選<rt>えら</rt></ruby>んだっていうのは、</p>
             </div>
-            <div class="translation">남자 배구 일본 대표팀의 니시다 유지 선수라는 선수가 계신데요,</div>
+            <div class="translation">눈앞의 기회를 한 번 내려놓더라도 장기적으로 봤을 때 자신에게 필요한 시간을 선택했다는 것은,</div>
         </div>
 
         <div class="sentence-container">
             <div class="sentence-box">
                 <audio controls loop><source src="audio/03.mp3" type="audio/mpeg"></audio>
-                <p>バレーを<ruby>観<rt>み</rt></ruby>る<ruby>方<rt>かた</rt></ruby>は<ruby>全員<rt>ぜんいん</rt></ruby><ruby>知<rt>し</rt></ruby>っているような<ruby>本当<rt>ほんとう</rt></ruby>に<ruby>有名<rt>ゆうめい</rt></ruby>な<ruby>選手<rt>せんしゅ</rt></ruby>で、</p>
+                <p><ruby>本当<rt>ほんとう</rt></ruby>に<ruby>勇気<rt>ゆうき</rt></ruby>のある<ruby>決断<rt>けつだん</rt></ruby>だなと<ruby>思<rt>おも</rt></ruby>いました。</p>
             </div>
-            <div class="translation">배구를 보는 사람은 전원 알고 있을 정도로 정말 유명한 선수이고,</div>
+            <div class="translation">정말 용기 있는 결단이라고 생각했습니다.</div>
         </div>
 
         <div class="sentence-container">
             <div class="sentence-box">
                 <audio controls loop><source src="audio/04.mp3" type="audio/mpeg"></audio>
-                <p>17<ruby>歳<rt>さい</rt></ruby>か18<ruby>歳<rt>さい</rt></ruby>ぐらいで<ruby>代表<rt>だいひょう</rt></ruby>に<ruby>入<rt>はい</rt></ruby>って、そこから<ruby>何年<rt>なんねん</rt></ruby>も<ruby>日本代表<rt>にほんだいひょう</rt></ruby>のレギュラーとして<ruby>活躍<rt>かつやく</rt></ruby>してきた<ruby>選手<rt>せんしゅ</rt></ruby>なんですが、</p>
+                <p><ruby>実際<rt>じっさい</rt></ruby><ruby>今年<rt>ことし</rt></ruby><ruby>日本代表<rt>にほんだいひょう</rt></ruby>に<ruby>戻<rt>もど</rt></ruby>ってきて、<ruby>西田選手<rt>にしだせんしゅ</rt></ruby>はあらゆる<ruby>試合<rt>しあい</rt></ruby>で<ruby>大活躍<rt>だいかつやく</rt></ruby>をして、</p>
             </div>
-            <div class="translation">17세나 18세쯤에 대표팀에 들어가서, 그때부터 몇 년 동안이나 일본 대표팀의 레귤러로 활약해 온 선수인데요,</div>
+            <div class="translation">실제로 올해 일본 대표팀에 돌아와서 니시다 선수는 모든 시합에서 대활약을 했고,</div>
         </div>
 
         <div class="sentence-container">
             <div class="sentence-box">
                 <audio controls loop><source src="audio/05.mp3" type="audio/mpeg"></audio>
-                <p>2024<ruby>年<rt>ねん</rt></ruby>のパリオリンピックが<ruby>終<rt>お</rt></ruby>わった<ruby>後<rt>あと</rt></ruby>に、1<ruby>年間<rt>ねんかん</rt></ruby><ruby>日本代表<rt>にほんだいひょう</rt></ruby>の<ruby>活動<rt>かつどう</rt></ruby>を<ruby>休<rt>やす</rt></ruby>んで、</p>
+                <p><ruby>日本代表<rt>にほんだいひょう</rt></ruby>はロスオリンピックの<ruby>出場<rt>しゅつじょう</rt></ruby>を<ruby>決<rt>き</rt></ruby>めることができました。</p>
             </div>
-            <div class="translation">2024년 파리 올림픽이 끝난 뒤에 1년간 일본 대표팀 활동을 쉬고,</div>
+            <div class="translation">일본 대표팀은 LA 올림픽 출전을 확정할 수 있었습니다.</div>
         </div>
 
         <div class="sentence-container">
             <div class="sentence-box">
                 <audio controls loop><source src="audio/06.mp3" type="audio/mpeg"></audio>
-                <p><ruby>自分<rt>じぶん</rt></ruby>の<ruby>体<rt>からだ</rt></ruby>づくりとか<ruby>技術<rt>ぎじゅつ</rt></ruby>を<ruby>徹底的<rt>てっていてき</rt></ruby>に<ruby>見直<rt>みなお</rt></ruby>すことに<ruby>時間<rt>じかん</rt></ruby>を<ruby>使<rt>つか</rt></ruby>われたんですね。</p>
+                <p>1<ruby>回<rt>かい</rt></ruby><ruby>立<rt>た</rt></ruby>ち<ruby>止<rt>ど</rt></ruby>まることは、むしろ<ruby>前<rt>まえ</rt></ruby>に<ruby>進<rt>すす</rt></ruby>むために<ruby>必要<rt>ひつよう</rt></ruby>な<ruby>時間<rt>じかん</rt></ruby>なんだなということを</p>
             </div>
-            <div class="translation">자신의 몸 만들기나 기술을 철저하게 재점검하는 데 시간을 쓰셨다고 해요.</div>
+            <div class="translation">한 번 멈춰 서는 것은 오히려 앞으로 나아가기 위해 필요한 시간이라는 것을</div>
         </div>
 
+        <div class="sentence-container">
+            <div class="sentence-box">
+                <audio controls loop><source src="audio/07.mp3" type="audio/mpeg"></audio>
+                <p><ruby>西田選手<rt>にしだせんしゅ</rt></ruby>が<ruby>証明<rt>しょうめい</rt></ruby>してくれて、<ruby>私<rt>わたし</rt></ruby>もすごく<ruby>励<rt>はげ</rt></ruby>まされました。</p>
+            </div>
+            <div class="translation">니시다 선수가 증명해 주어서 저도 무척 격려받았습니다.</div>
+        </div>
     </div>
 </div>
 
@@ -293,11 +300,6 @@
     document.addEventListener('keydown', (event) => {
         const key = event.key;
         const keyCode = event.keyCode;
-        const activeTag = document.activeElement ? document.activeElement.tagName.toLowerCase() : '';
-
-        if (activeTag === 'button' || activeTag === 'select' || activeTag === 'input') {
-            return;
-        }
 
         const isUp = key === 'ArrowUp' || keyCode === 38;
         const isDown = key === 'ArrowDown' || keyCode === 40;
